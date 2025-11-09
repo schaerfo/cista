@@ -11,6 +11,7 @@ class CistaVector:
     def __init__(self, val):
         self.val = val
         self.size = val['used_size_']
+        self.capacity_ = val['allocated_size_']
         self.el = val['el_'] if is_raw_vector(val.type) else OffsetPointer(val['el_'])
 
     def __len__(self):
@@ -18,6 +19,12 @@ class CistaVector:
 
     def __getitem__(self, idx):
         return (self.el + idx).dereference()
+
+    def __str__(self):
+        return str(self.val.type)
+
+    def capacity(self):
+        return self.capacity_
 
     def at(self, idx):
         if (self.size < idx):
@@ -35,7 +42,9 @@ class CistaVectorPrinter:
             yield '[' + str(idx) + ']', self.val[idx]
 
     def to_string(self):
-        return str(self.val)
+        length = len(self.val)
+        capacity = self.val.capacity()
+        return f"{self.val} of length {length}, capacity {capacity}"
 
 def my_pp_func(val):
     if not is_cista_vector(val.type):
